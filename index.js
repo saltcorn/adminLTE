@@ -56,6 +56,7 @@ const wrap = ({
     <link rel="stylesheet" href="${servePrefix}/overlayscrollbars.min.css">
     <link rel="stylesheet" href="${servePrefix}/fontawesome/fontawesome.min.css">
     <link href="${servePrefix}/adminlte.min.css" rel="stylesheet">
+    <link href="${servePrefix}/tooltips.css" rel="stylesheet">
     ${headersInHead(headers)}
     <title>${text(title)}</title>
   </head>
@@ -105,7 +106,17 @@ const wrap = ({
       '<i class="nav-icon fas fa-user"></i><p>User ('+n+')<i class="end fas fa-angle-left"></i></p>');
     }
     </script>
-
+    <script>
+    // initialize Bootstrap tooltips for any element with data-bs-toggle="tooltip"
+    (function () {
+      if (typeof bootstrap !== "undefined") {
+        var tlist = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tlist.forEach(function (el) {
+          try { new bootstrap.Tooltip(el); } catch (e) { /* ignore */ }
+        });
+      }
+    })();
+    </script>
   </body>
 </html>`;
 
@@ -356,6 +367,13 @@ const sideBarItem = (currentUrl) => (item) => {
             class: ["nav-link", is_active && "active"],
             href: text(item.link),
             target: item.target_blank ? "_blank" : undefined,
+            ...(item.tooltip
+              ? {
+                  title: item.tooltip,
+                  "data-bs-toggle": "tooltip",
+                  "data-bs-placement": "right",
+                }
+              : {}),
           },
           item.icon ? i({ class: `nav-icon ${item.icon}` }) : "",
 
@@ -367,6 +385,13 @@ const sideBarItem = (currentUrl) => (item) => {
             {
               class: ["nav-link", is_active && "active"],
               href: "javascript:;",
+              ...(item.tooltip
+                ? {
+                    title: item.tooltip,
+                    "data-bs-toggle": "tooltip",
+                    "data-bs-placement": "right",
+                  }
+                : {}),
             },
             item.icon ? i({ class: `nav-icon ${item.icon}` }) : "",
             p(text(item.label), i({ class: "end fas fa-angle-left" }))
@@ -395,6 +420,13 @@ const subItem = (currentUrl) => (item) =>
             ],
             target: item.target_blank ? "_blank" : undefined,
             href: text(item.link),
+            ...(item.tooltip
+              ? {
+                  title: item.tooltip,
+                  "data-bs-toggle": "tooltip",
+                  "data-bs-placement": "right",
+                }
+              : {}),
           },
           item.icon
             ? i({ class: `nav-icon ${item.icon}` })
@@ -405,6 +437,13 @@ const subItem = (currentUrl) => (item) =>
           {
             class: ["nav-link"],
             href: "javascript:;",
+            ...(item.tooltip
+              ? {
+                  title: item.tooltip,
+                  "data-bs-toggle": "tooltip",
+                  "data-bs-placement": "right",
+                }
+              : {}),
           },
           item.label
         )

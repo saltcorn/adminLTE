@@ -1,0 +1,38 @@
+.tooltip .tooltip-inner {
+  background-color: var(--bs-gray-700) !important;
+  color: var(--bs-gray-100) !important;
+  padding: 6px 10px !important;
+  border-radius: 6px !important;
+  font-size: 0.875rem !important;
+  line-height: 1.2 !important;
+  max-width: 220px !important;
+  text-align: center !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18) !important;
+}
+
+.tooltip .tooltip-arrow::before {
+  opacity: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tooltip.fade,
+  .tooltip.show {
+    transition: none !important;
+  }
+}
+
+.tooltip.tooltip-light .tooltip-inner {
+  background-color: #ffffff !important;
+  color: #000 !important;
+}
+
+.tooltip .tooltip-inner a,
+.tooltip .tooltip-inner a:link,
+.tooltip .tooltip-inner a:visited {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.tooltip .tooltip-inner {
+  word-break: break-word;
+}
